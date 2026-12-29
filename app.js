@@ -9,7 +9,11 @@ function fileLink(version,label){
     const url=new URL(version.file,document.baseURI);
     if(!["http:","https:","file:"].includes(url.protocol)) throw new Error();
     a.href=version.file;
-    if (!version.file.toLowerCase().startsWith("http://") && !version.file.toLowerCase().startsWith("https://")) a.setAttribute("download","");
+    if (!version.file.toLowerCase().startsWith("http://") && !version.file.toLowerCase().startsWith("https://")) {
+      url.searchParams.set("v",window.siteAssetStamp||String(Date.now()));
+      a.href=url.href;
+      a.setAttribute("download","");
+    }
   }catch{a.removeAttribute("href");a.textContent="配布先を確認してください";}
   return a;
 }

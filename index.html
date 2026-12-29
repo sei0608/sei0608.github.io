@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="自作ツールと Minecraft 向け作品の配布ページ">
   <title>Block Workshop | 作品配布</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="catalog.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="list.js" defer></script>
+  
+  
+  
+  
+<script>
+window.siteAssetStamp=String(Date.now());
+const siteStyle=document.createElement("link");
+siteStyle.rel="stylesheet";
+siteStyle.href="style.css?v="+window.siteAssetStamp;
+document.head.appendChild(siteStyle);
+</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
 </head>
 <body>
   <header class="top"><a class="brand" href="./"><span class="mark">▦</span> Block Workshop</a><a class="top-link" href="#catalog">作品一覧 ↓</a></header>
@@ -24,5 +32,23 @@
     </section>
   </main>
   <footer>© Block Workshop <span>配布物の対応バージョンをご確認ください。</span></footer>
+<script>
+(function(){
+  const files=["catalog.js","app.js","list.js"];
+  function loadNext(){
+    if(!files.length)return;
+    const script=document.createElement("script");
+    script.src=files.shift()+"?v="+window.siteAssetStamp;
+    script.onload=loadNext;
+    script.onerror=function(){
+      const message=document.createElement("p");
+      message.textContent="作品情報を読み込めませんでした。少し待ってからページを再読み込みしてください。";
+      document.querySelector("main").prepend(message);
+    };
+    document.body.appendChild(script);
+  }
+  loadNext();
+})();
+</script>
 </body>
 </html>
