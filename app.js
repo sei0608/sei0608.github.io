@@ -13,3 +13,13 @@ function fileLink(version,label){
   }catch{a.removeAttribute("href");a.textContent="配布先を確認してください";}
   return a;
 }
+
+function tagList(tags){
+  const group=element("div","tag-list","");
+  tags.forEach(tag=>{
+    const a=element("a","tag-chip","# "+tag);
+    a.href="index.html?tag="+encodeURIComponent(tag)+"#catalog";
+    group.append(a);
+  });
+  return group;
+}

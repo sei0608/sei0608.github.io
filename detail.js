@@ -6,6 +6,7 @@ if(!item){
 }else{
   document.title=item.title+" | Block Workshop";
   root.append(element("p","eyebrow",item.category),element("h1","",item.title),element("p","lead",item.description),element("p","meta",item.compatibility));
+  if((item.tags||[]).length)root.append(tagList(item.tags));
   const latest=element("section","version-panel","");
   latest.append(element("h2","","最新版 "+item.versions[0].version),element("p","",item.versions[0].notes),fileLink(item.versions[0],"↓ 最新版をダウンロード"));root.append(latest);
   root.append(element("h2","history-title","バージョン履歴"));
