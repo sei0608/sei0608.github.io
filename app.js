@@ -1,0 +1,15 @@
+const categories=["すべて","ツール","データパック","MOD","テクスチャ","ワールド"];
+const colors={"ツール":"#285363","データパック":"#365b40","MOD":"#58446a","テクスチャ":"#665332","ワールド":"#31596b"};
+const symbols={"ツール":"▣","データパック":"▤","MOD":"◆","テクスチャ":"▦","ワールド":"◈"};
+function element(tag,cls,content){const el=document.createElement(tag);el.className=cls;el.textContent=content;return el;}
+function detailLink(item){return "detail.html?id="+encodeURIComponent(item.id);}
+function fileLink(version,label){
+  const a=element("a","download",label);
+  try{
+    const url=new URL(version.file,document.baseURI);
+    if(!["http:","https:","file:"].includes(url.protocol)) throw new Error();
+    a.href=version.file;
+    if (!version.file.toLowerCase().startsWith("http://") && !version.file.toLowerCase().startsWith("https://")) a.setAttribute("download","");
+  }catch{a.removeAttribute("href");a.textContent="配布先を確認してください";}
+  return a;
+}
