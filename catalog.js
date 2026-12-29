@@ -2,11 +2,10 @@
 // file には downloads/ファイル名 または https:// から始まる配布 URL を指定できます。
 const CATALOG = [
   {
-    tags:["便利","座標","ブラウザー"],id:"coordinate-note",title:"座標メモ",category:"ツール",compatibility:"ブラウザー",
-    description:"座標とメモを入力して、一覧にまとめる小さなツール。",
+    tags:["ツール","時計","オーバーレイ"],id:"clock-tool",title:"時計オーバーレイ",category:"ツール",compatibility:"windows",
+    description:"時計オーバーレイを表示するwindows向けツールです。",
     versions:[
-      {version:"1.1",date:"2026-12-30",notes:"入力例を表示するボタンを追加。",file:"downloads/coordinate-note.html"},
-      {version:"1.0",date:"2026-12-29",notes:"初回サンプル。",file:"downloads/coordinate-note-v1.0.html"}
+      {version:"1.0",date:"2026-12-30",notes:"V1です。",file:"downloads/OverlayClock.exe"}
     ]
   },
   {
