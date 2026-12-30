@@ -1,9 +1,9 @@
-// せいのへや 設定ファイル
+// せいの部屋 設定ファイル
 const SITE_SETTINGS = {
-  "siteName": "せいのへや",
+  "siteName": "せいの部屋",
   "xUrl": "https://x.com/seisei0608",
   "introduction": "こんにちは、せいです。\n自作ツールや Minecraft の作品を公開しています。",
-  "siteIntroduction": "せいのへやは、自作ツール、データパック、MOD、テクスチャ、ワールドをまとめて配布するサイトです。",
+  "siteIntroduction": "せいの部屋は、自作ツール、データパック、MOD、テクスチャ、ワールドをまとめて配布するサイトです。",
   "icon": ""
 };
 
