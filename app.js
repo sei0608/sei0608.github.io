@@ -27,3 +27,13 @@ function tagList(tags){
   });
   return group;
 }
+
+const xLink=document.getElementById("x-link");
+if(xLink && SITE_SETTINGS.xUrl){
+  try{
+    const url=new URL(SITE_SETTINGS.xUrl);
+    if(["https:","http:"].includes(url.protocol)){
+      xLink.href=url.href;xLink.target="_blank";xLink.rel="noopener noreferrer";xLink.hidden=false;
+    }
+  }catch{}
+}

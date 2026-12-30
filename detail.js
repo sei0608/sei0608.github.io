@@ -4,7 +4,7 @@ const root=document.getElementById("detail");
 if(!item){
   root.append(element("h1","","作品が見つかりません"),element("p","","作品一覧から選び直してください。"));
 }else{
-  document.title=item.title+" | Block Workshop";
+  document.title=item.title+" | せいのへや";
   root.append(element("p","eyebrow",item.category),element("h1","",item.title),element("p","lead",item.description),element("p","meta",item.compatibility));
   if((item.tags||[]).length)root.append(tagList(item.tags));
   const latest=element("section","version-panel","");
