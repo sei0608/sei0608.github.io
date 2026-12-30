@@ -14,16 +14,19 @@ function renderFilters(){
   });
 }
 function renderCards(){
-  const query=search.value.trim().toLocaleLowerCase(),tag=tagSelect.value;
-  const items=CATALOG.filter(item=>(selected==="すべて"||item.category===selected)&&(!tag||(item.tags||[]).includes(tag))&&[item.title,item.description,item.category,...(item.tags||[])].join(" ").toLocaleLowerCase().includes(query));
+  const terms=search.value.normalize("NFKC").trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const tagTerms=terms.filter(t=>t.startsWith("#")).map(t=>t.slice(1)).filter(Boolean);
+  const words=terms.filter(t=>!t.startsWith("#"));const tag=tagSelect.value;
+  const items=CATALOG.filter(item=>(selected==="すべて"||item.category===selected)&&(!tag||(item.tags||[]).includes(tag))&&tagTerms.every(t=>(item.tags||[]).some(tag=>tag.toLocaleLowerCase().includes(t)))&&words.every(t=>[item.title,item.description,item.category,...(item.tags||[])].join(" ").toLocaleLowerCase().includes(t)));
   cards.replaceChildren();
   items.forEach(item=>{
     const card=element("article","card","");
     const art=element("div","art","");art.style.setProperty("--tone",colors[item.category]||"#344d62");art.setAttribute("aria-hidden","true");
     art.append(element("span","symbol",symbols[item.category]||"▣"));
+    const icon=workIcon(item);if(icon){icon.onload=()=>{art.replaceChildren(icon);};art.append(icon);}
     const body=element("div","card-body","");
     const title=element("h3","","");const link=element("a","title-link",item.title);link.href=detailLink(item);title.append(link);
-    body.append(element("p","tag",item.category),title,element("p","description",item.description));
+    body.append(element("p","tag",item.category),title,element("p","description multiline",item.description));
     if((item.tags||[]).length)body.append(tagList(item.tags));
     body.append(element("p","meta","最新 "+item.versions[0].version+" · "+item.compatibility));
     const detail=element("a","download","詳細・バージョン履歴 →");detail.href=detailLink(item);body.append(detail);

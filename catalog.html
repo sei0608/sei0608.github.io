@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="自作ツールと Minecraft 向け作品の配布ページ">
+  <title>作品一覧 | せいのへや</title>
+  
+  
+  
+  
+<script>
+window.siteAssetStamp=String(Date.now());
+const siteStyle=document.createElement("link");
+siteStyle.rel="stylesheet";
+siteStyle.href="style.css?v="+window.siteAssetStamp;
+document.head.appendChild(siteStyle);
+</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+<body>
+  <header class="top"><a class="brand" href="index.html"><span class="mark" id="site-mark">▦</span> せいのへや</a><nav class="top-nav"><a class="top-link" href="index.html">ホーム</a><a class="top-link" href="catalog.html">作品一覧</a><a class="x-link" id="x-link" hidden>X ↗</a></nav></header>
+  <main>
+    
+    <section id="catalog" class="catalog"><div class="section-head"><div><p class="eyebrow">LIBRARY</p><h2>作品一覧</h2></div><p id="count" class="count" aria-live="polite"></p></div>
+      <div class="controls"><div id="filters" class="filters" aria-label="カテゴリー"></div><label class="search"><span>タグ</span><select id="tag-filter"><option value="">すべてのタグ</option></select></label><label class="search"><span>検索</span><input id="search" type="search" placeholder="作品名・説明・#タグで検索"></label></div>
+      <div id="cards" class="cards"></div><p id="empty" hidden>一致する作品がありません。検索語やカテゴリーを変更してください。</p>
+      <noscript>作品一覧を表示するには JavaScript を有効にしてください。</noscript>
+    </section>
+  </main>
+  <footer>© せいのへや <span>配布物の対応バージョンをご確認ください。</span></footer>
+<script>
+(function(){
+  const files=["catalog.js","app.js","list.js"];
+  function loadNext(){
+    if(!files.length)return;
+    const script=document.createElement("script");
+    script.src=files.shift()+"?v="+window.siteAssetStamp;
+    script.onload=loadNext;
+    script.onerror=function(){
+      const message=document.createElement("p");
+      message.textContent="作品情報を読み込めませんでした。少し待ってからページを再読み込みしてください。";
+      document.querySelector("main").prepend(message);
+    };
+    document.body.appendChild(script);
+  }
+  loadNext();
+})();
+</script>
+</body>
+</html>

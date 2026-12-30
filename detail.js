@@ -5,7 +5,8 @@ if(!item){
   root.append(element("h1","","作品が見つかりません"),element("p","","作品一覧から選び直してください。"));
 }else{
   document.title=item.title+" | せいのへや";
-  root.append(element("p","eyebrow",item.category),element("h1","",item.title),element("p","lead",item.description),element("p","meta",item.compatibility));
+  const icon=workIcon(item);if(icon)root.append(icon);
+  root.append(element("p","eyebrow",item.category),element("h1","",item.title),element("p","lead multiline",item.description),element("p","meta",item.compatibility));
   if((item.tags||[]).length)root.append(tagList(item.tags));
   const latest=element("section","version-panel","");
   latest.append(element("h2","","最新版 "+item.versions[0].version),element("p","",item.versions[0].notes),fileLink(item.versions[0],"↓ 最新版をダウンロード"));root.append(latest);

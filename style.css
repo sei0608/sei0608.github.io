@@ -23,3 +23,13 @@ main{padding:0 28px}.hero{border:1px solid var(--line);border-radius:24px;overfl
 .x-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:20px;padding:5px 12px;text-decoration:none;font-size:.9rem;font-weight:700;color:var(--text)}
 .x-link[hidden]{display:none}.x-link:hover{background:var(--panel)}
 @media(max-width:420px){.top-nav{gap:8px}.top-link{font-size:.78rem}}
+
+.multiline,.description,.version-panel p{white-space:pre-wrap;overflow-wrap:anywhere}
+.home-hero{min-height:240px}.home-art{font-size:clamp(80px,17vw,180px);line-height:1;text-align:center;color:#91e3a5;text-shadow:8px 8px 0 #34594b}
+.home-section{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px 28px;margin:18px 0}
+.home-section h2{margin:0 0 10px}.home-section p:last-child{margin-bottom:0}
+.mark img{width:100%;height:100%;object-fit:contain;border-radius:7px}
+.work-icon{width:80px;height:80px;object-fit:contain;image-rendering:auto}
+.art .work-icon{position:relative}.detail>.work-icon{width:72px;height:72px;margin-bottom:12px}
+.top-nav .top-link[aria-current=page]{color:var(--accent)}
+@media(max-width:560px){.home-art{font-size:68px}.home-section{padding:18px}.top{gap:8px}.top-nav{gap:8px}.brand{font-size:.95rem}.mark{width:28px;height:28px;font-size:20px}}

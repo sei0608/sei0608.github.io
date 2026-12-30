@@ -22,7 +22,7 @@ function tagList(tags){
   const group=element("div","tag-list","");
   tags.forEach(tag=>{
     const a=element("a","tag-chip","# "+tag);
-    a.href="index.html?tag="+encodeURIComponent(tag)+"#catalog";
+    a.href="catalog.html?tag="+encodeURIComponent(tag)+"#catalog";
     group.append(a);
   });
   return group;
@@ -36,4 +36,17 @@ if(xLink && SITE_SETTINGS.xUrl){
       xLink.href=url.href;xLink.target="_blank";xLink.rel="noopener noreferrer";xLink.hidden=false;
     }
   }catch{}
+}
+
+function applySiteIcon(){
+  if(!SITE_SETTINGS.icon)return;
+  const mark=document.getElementById("site-mark");
+  if(mark){const img=document.createElement("img");img.src=SITE_SETTINGS.icon;img.alt="";img.onerror=()=>{mark.textContent="▦";};mark.replaceChildren(img);}
+  const favicon=document.createElement("link");favicon.rel="icon";favicon.href=SITE_SETTINGS.icon;document.head.append(favicon);
+}
+applySiteIcon();
+function workIcon(work){
+  if(!work.icon)return null;
+  const img=document.createElement("img");img.src=work.icon;img.alt="";img.className="work-icon";
+  img.onerror=()=>{img.remove();};return img;
 }
